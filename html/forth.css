@@ -1,0 +1,185 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.8;
+    background: #121212;
+    color: #eee;
+}
+
+/* Container */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 0;
+}
+
+/* Header */
+header {
+    background: linear-gradient(90deg, #3a3a3a, #000000);
+    color: #f1c40f;
+    padding: 20px;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.title-photo {
+    display: flex;
+    align-items: center;
+}
+
+.title-photo img.rectangle-photo {
+    width: 150px;
+    height: 200px;
+    border-radius: 10px;
+    margin-right: 15px;
+    border: 3px solid #f1c40f;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+}
+
+header nav ul li {
+    margin: 0 10px;
+}
+
+header nav ul li a {
+    color: #f1c40f;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+header nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Hero Section */
+.hero {
+    width: 100%;
+    text-align: center;
+    padding: 80px 0;
+    background: linear-gradient(-45deg, #1f1f1f, #3a3a3a, #1a1a1a, #3a3a3a);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.hero h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.hero h2 span {
+    color: #f1c40f;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #f1c40f, #e67e22);
+    color: #121212;
+    padding: 12px 25px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: linear-gradient(90deg, #e67e22, #f1c40f);
+    transform: scale(1.05);
+}
+
+/* Sections */
+section {
+    margin-bottom: 50px;
+}
+
+/* Skills Section */
+.skill {
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    background: #333;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+.progress {
+    height: 10px;
+    background: linear-gradient(90deg, #f1c40f, #e67e22);
+    transition: width 0.5s ease-in-out;
+}
+
+/* Project Cards */
+.project-card {
+    background: #1e1e1e;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+    transition: transform 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Contact Form */
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 500px;
+    margin: auto;
+}
+
+form input, form textarea {
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #444;
+    border-radius: 5px;
+    background: #2c2c2c;
+    color: #eee;
+}
+
+form button {
+    background: linear-gradient(90deg, #f1c40f, #e67e22);
+    color: #121212;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+}
+
+form button:hover {
+    background: linear-gradient(90deg, #e67e22, #f1c40f);
+    transform: scale(1.05);
+}
+
+/* Footer */
+footer {
+    background: #000;
+    color: #777;
+    text-align: center;
+    padding: 15px 0;
+}

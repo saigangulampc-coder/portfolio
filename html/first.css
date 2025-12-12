@@ -1,0 +1,194 @@
+html{
+    background-color: rgb(0, 0, 0);
+    scroll-behavior: smooth;
+}
+
+
+#menup{
+    width: 100%;
+    text-align: left;
+    margin-top: 50px;
+    padding-left: 50px;
+    height: 30px;
+}
+
+#menup a{
+    color: rgb(255, 255, 255);
+    font-weight: 600;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 20px;
+    text-decoration: none;
+    font-family: 'Courier New', Courier, monospace;
+    
+}
+#menup a:hover{
+    color: rgb(0, 0, 0);
+    background-color: #20ea27;
+    border-radius: 25px;
+    padding: 10px 10px 10px 10px;
+
+}
+#nam{
+    width: 100%;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 25px;
+    padding: 100px 50px 50px 50px;
+}
+#nam h1{
+    font-size: 70px;
+    font-family: 'Courier New', Courier, monospace;
+    color: #20ea27;
+}
+#nam p{
+    width: 100%;
+    color: white;
+}
+#myphoto img{
+    height: 500px;
+    width: 350px;
+    padding-bottom: 30px;
+}
+#twodiv {
+display: flex;
+justify-content: space-between;
+width: 100%;
+height: 600px;
+}
+#cobj{
+    display: inline;
+    width: 100%;
+}
+#cobj div{
+    font-family: 'Courier New', Courier, monospace;
+    color: white;
+    font-size: larger;
+   background-image: url('image.png');  
+     background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    text-align: left;
+    padding: 50px 50px 50px 50px;
+}
+
+#skl{
+    color: rgb(255, 255, 255);
+    font-family: 'Courier New', Courier, monospace;
+     font-size: x-large;
+    text-align: left;
+    padding-left: 50px;
+    font-weight: bold;
+}
+#skil{
+    text-align: center;
+    width: 100%;
+    background-color: rgb(0, 0, 0);
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(5,1fr);
+}
+#skil img{
+    height: 100px;
+    width: 100px;
+}
+
+#skil div{
+    color: white;
+    background-color: rgb(2, 0, 0);
+    border-radius: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    padding-top: 30px;
+    padding-bottom: 30px;
+}
+
+#pro{
+    color: white;
+    background-image: url('image.png');  
+     background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    text-align: left;
+    padding: 50px 50px 50px 80px;
+    font-family: 'Courier New', Courier, monospace ;
+    font-size: larger;
+}
+#education {
+    background-color: #000000;
+    padding: 30px;
+    border-radius: 10px;
+    margin: 20px;
+    font-family: Arial, sans-serif;
+}
+
+#education h2 {
+    text-align: left;
+    color:  #20ea27;;
+    margin-bottom: 30px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.edu-item {
+    margin-bottom: 25px;
+    padding: 15px;
+    text-align: left;
+    background-color: #424242;
+    border-left: 5px solid #20ea27;
+    box-shadow: 0 2px 5px rgba(14, 107, 14, 0.1);
+    border-radius: 5px;
+}
+
+.edu-item h3 {
+    margin: 0;
+    font-family: 'Courier New', Courier, monospace;
+    color: #20ea27;
+}
+
+.edu-item p {
+    font-family: 'Courier New', Courier, monospace;
+    margin: 5px 0;
+    color: #ffffff;
+}
+#certinm{
+    color: white;
+    background-color: #000000;
+   font-family: 'Courier New', Courier, monospace ;
+    font-size: larger;
+    padding: 50px 0px 50px 50px;
+
+}
+#certi {
+    background-color: #000000;
+    padding: 50px 10px 50px 0px;
+    display: flex;
+    width: 100%;
+}
+#certiim img{
+    height: 350px;
+    width: 550px;
+    padding-top: 80px;
+    padding-right: 50px;
+}
+
+#cont{
+    width: 100%;
+    height: 200px;
+    background-color:rgba(0, 0, 0, 0.641);
+    text-align: center;
+    padding-top: 50px;
+    color: rgb(255, 255, 255);
+    font-family: 'Courier New', Courier, monospace;
+}
+#cont a{
+    color: rgb(0, 0, 0);
+    background-color: #20ea27;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: x-large;
+    padding: 5px 10px 5px 10px;
+}
+#cont a:hover{
+   color: rgb(0, 0, 0);
+   background-color: rgb(255, 255, 255);
+}

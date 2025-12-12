@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phani Bhaskar Sai Gopal Gangula - Java Developer Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font family for modern look -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* Dark background */
+            color: #c9d1d9; /* Light text */
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+        .section-title {
+            position: relative;
+            display: inline-block;
+            color: #20ea27;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50%;
+            height: 4px;
+            background-color: #20ea27;
+            border-radius: 2px;
+        }
+        .icon-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: default;
+        }
+        .icon-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(32, 234, 39, 0.1);
+        }
+    </style>
+    <script>
+        // Lucide Icons (used for skills visualization)
+        function getIcon(name, size = 32, className = "text-yellow-400") {
+            const icons = {
+                'code': `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${className}"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/></svg>`,
+                'server': `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${className}"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6" y1="6" y2="6"/><line x1="6" x2="6" y1="18" y2="18"/></svg>`,
+                'database': `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${className}"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>`,
+                'layout-dashboard': `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${className}"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>`,
+                'plug': `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${className}"><path d="M12 22v-5"/><path d="M10 13l2 2 2-2"/><path d="M8 8v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V8"/><path d="M14 2h-4c-1.1 0-2 .9-2 2v2a2 2 0 0 0 4 0V4c0-1.1-.9-2-2-2"/></svg>`,
+                'git-branch': `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${className}"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>`,
+                'languages': `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${className}"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h10"/><path d="M10 5h12"/><path d="M7 22h12"/><path d="m18 14 4 4 4 4"/></svg>`,
+                'file-text': `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="${className}"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>`
+            };
+            return icons[name] || '';
+        }
+
+        // Simple smooth scrolling
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('#menup a').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-[#0d1117] bg-opacity-95 shadow-lg backdrop-blur-sm border-b border-gray-700">
+        <nav id="menup" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-center space-x-6">
+            <a href="#about" class="text-gray-300 hover:text-[#20ea27] transition duration-150 p-2 rounded-lg">About</a>
+            <a href="#skills" class="text-gray-300 hover:text-[#20ea27] transition duration-150 p-2 rounded-lg">Skills</a>
+            <a href="#projects" class="text-gray-300 hover:text-[#20ea27] transition duration-150 p-2 rounded-lg">Projects</a>
+            <a href="#education" class="text-gray-300 hover:text-[#20ea27] transition duration-150 p-2 rounded-lg">Education</a>
+            <a href="#contact" class="text-gray-300 hover:text-[#20ea27] transition duration-150 p-2 rounded-lg">Contact</a>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Hero Section -->
+        <section id="hero" class="mb-20 pt-10">
+            <div class="flex flex-col md:flex-row items-center md:justify-between space-y-8 md:space-y-0">
+                <!-- Text Content -->
+                <div class="md:w-3/5">
+                    <h1 class="text-5xl sm:text-7xl font-extrabold leading-tight text-white mb-4">
+                        Phani Bhaskar <span class="text-[#20ea27]">Sai Gopal</span> Gangula
+                    </h1>
+                    <p class="text-2xl text-gray-400 font-light mb-6">
+                        Full Stack Developer | Java & Spring Boot Enthusiast
+                    </p>
+                    <p class="text-lg text-gray-400 max-w-xl">
+                        A recent B.Tech graduate focused on building scalable backend solutions with **Java/J2EE**, **Spring Boot**, and **RESTful APIs**. Passionate about clean code and efficient database management.
+                    </p>
+                    <div class="mt-8 flex space-x-4">
+                        <!-- Placeholder for a real PDF resume -->
+                        <a href="SAIGOPALGANGULA_JAVA.pdf" class="bg-[#20ea27] hover:bg-green-600 text-gray-900 font-bold py-3 px-6 rounded-lg transition duration-300 shadow-md shadow-[#20ea27]/50" download>
+                            Download Resume
+                        </a>
+                        <a href="https://www.linkedin.com/in/sai-gopal-gangula-b0543b253" target="_blank" class="bg-gray-700 hover:bg-gray-600 text-white font-bold py-3 px-6 rounded-lg transition duration-300">
+                            LinkedIn
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Image Placeholder (No local images allowed in single-file mandate) -->
+                <div id="myphoto" class="md:w-2/5 flex justify-center">
+                    <div class="w-64 h-64 sm:w-80 sm:h-80 bg-gray-700 rounded-full flex items-center justify-center border-4 border-[#20ea27] shadow-xl shadow-[#20ea27]/20 overflow-hidden">
+                        <img src="https://placehold.co/320x320/374151/ffffff?text=Your+Photo" alt="Sai Gopal Gangula profile photo placeholder" class="w-full h-full object-cover opacity-70">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Me -->
+        <section id="about" class="py-12 border-t border-gray-700">
+            <h2 class="section-title">About Me</h2>
+            <div class="text-lg text-gray-300 space-y-4">
+                <p>
+                    Hi! I’m **Phani Bhaskar Sai Gopal Gangula**, a passionate and dedicated fresher focused on a career in 
+                    software development. I hold a B.Tech degree in **Electronics and Communication Engineering** (2019–2023).
+                </p>
+                <p>
+                    I completed Java Full Stack training from **V Cube Software Solutions Pvt Ltd** and have a strong command over core backend technologies like **Java (J2SE, J2EE)**, **Spring Boot**, **RESTful APIs**, and **MySQL**. I also have foundational skills in frontend development (HTML, CSS, JavaScript).
+                </p>
+                <p>
+                    I enjoy transforming ideas into real-world applications, such as my **Full-Stack Task Manager** built with Spring Boot, which reflects my dedication to practical learning and problem-solving. I’m eager to contribute to a supportive company and continuously improve my skills.
+                </p>
+            </div>
+        </section>
+
+        <!-- Technical Skills -->
+        <section id="skills" class="py-12 border-t border-gray-700">
+            <h2 class="section-title">Technical Skills</h2>
+            <div id="skil" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
+                
+                <!-- Java -->
+                <div class="icon-container bg-gray-800">
+                    <span class="text-orange-500" data-icon="code" data-name="Java"></span>
+                    <p class="mt-2 text-white font-medium">Java (J2EE)</p>
+                    <p class="text-xs text-gray-400">Core OOP, Spring Boot</p>
+                </div>
+                <!-- Spring Boot -->
+                <div class="icon-container bg-gray-800">
+                    <span class="text-green-500" data-icon="server" data-name="Spring Boot"></span>
+                    <p class="mt-2 text-white font-medium">Spring Boot</p>
+                    <p class="text-xs text-gray-400">RESTful APIs, Hibernate</p>
+                </div>
+                <!-- MySQL -->
+                <div class="icon-container bg-gray-800">
+                    <span class="text-blue-500" data-icon="database" data-name="MySQL"></span>
+                    <p class="mt-2 text-white font-medium">MySQL</p>
+                    <p class="text-xs text-gray-400">CRUD, Data Persistence</p>
+                </div>
+                <!-- HTML/CSS -->
+                <div class="icon-container bg-gray-800">
+                    <span class="text-red-500" data-icon="layout-dashboard" data-name="HTML/CSS"></span>
+                    <p class="mt-2 text-white font-medium">HTML/CSS</p>
+                    <p class="text-xs text-gray-400">Responsive Design</p>
+                </div>
+                <!-- JavaScript -->
+                <div class="icon-container bg-gray-800">
+                    <span class="text-yellow-500" data-icon="plug" data-name="JavaScript"></span>
+                    <p class="mt-2 text-white font-medium">JavaScript</p>
+                    <p class="text-xs text-gray-400">Client-side Logic</p>
+                </div>
+                <!-- Tools/Version Control -->
+                <div class="icon-container bg-gray-800">
+                    <span class="text-purple-400" data-icon="git-branch" data-name="Tools"></span>
+                    <p class="mt-2 text-white font-medium">Tools</p>
+                    <p class="text-xs text-gray-400">Maven, Gradle, Git</p>
+                </div>
+            </div>
+            <p class="text-sm text-gray-500 mt-6 text-center">
+                *Knowledge of C++ and ReactJS fundamentals.
+            </p>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="py-12 border-t border-gray-700">
+            <h2 class="section-title">Projects</h2>
+            
+            <div class="space-y-8">
+                <!-- To-Do List Application -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-xl border border-gray-700 hover:border-[#20ea27] transition duration-300">
+                    <h3 class="text-xl font-semibold text-white mb-2">Full-Stack Task Manager (To-Do List)</h3>
+                    <p class="text-sm text-[#20ea27] mb-4 font-mono">Technologies: Spring Boot, RESTful APIs, Spring Data JPA, MySQL, HTML/CSS/JS</p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-2">
+                        <li>Engineered the backend using the **Spring Boot framework** to handle core business logic and service layers.</li>
+                        <li>Implemented robust **RESTful APIs** for all **CRUD** (Create, Read, Update, Delete) operations.</li>
+                        <li>Utilized **Spring Data JPA** and **Hibernate** for efficient object-relational mapping and data persistence.</li>
+                        <li>Managed the application database using **MySQL**, ensuring data integrity and efficient query performance.</li>
+                    </ul>
+                </div>
+
+                <!-- Personal Portfolio Website -->
+                <div class="bg-gray-800 p-6 rounded-xl shadow-xl border border-gray-700 hover:border-[#20ea27] transition duration-300">
+                    <h3 class="text-xl font-semibold text-white mb-2">Personal Portfolio Website</h3>
+                    <p class="text-sm text-[#20ea27] mb-4 font-mono">Technologies: HTML5, CSS3, JavaScript, Tailwind CSS (Refactored)</p>
+                    <ul class="list-disc list-inside text-gray-300 space-y-2">
+                        <li>Designed and developed a fully responsive, single-page application to professionally showcase technical skills and development projects.</li>
+                        <li>Built using modern web standards (**HTML5, CSS3, JavaScript**) with a focus on clean code and accessibility.</li>
+                        <li>Demonstrates proficiency in modern layout systems (Flexbox, Grid) and utility-first styling (Tailwind CSS).</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Education -->
+        <section id="education" class="py-12 border-t border-gray-700">
+            <h2 class="section-title">Education & Certification</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Education List -->
+                <div class="space-y-6">
+                    <h3 class="text-lg font-semibold text-white">Academic History</h3>
+                    <div class="bg-gray-800 p-4 rounded-lg border border-gray-700">
+                        <h4 class="text-base font-bold text-[#20ea27]">B.Tech (Electronics and Communication Engineering)</h4>
+                        <p class="text-sm text-gray-400">Srinivasa Institute of Engineering and Technology, Cheyyeru | 2019 – 2023</p>
+                        <p class="text-xs text-gray-500">CGPA: 6.1</p>
+                    </div>
+                    <div class="bg-gray-800 p-4 rounded-lg border border-gray-700">
+                        <h4 class="text-base font-bold text-[#20ea27]">Intermediate (MPC)</h4>
+                        <p class="text-sm text-gray-400">Sri Chaitanya Junior College, Kakinada | 2017 – 2019</p>
+                    </div>
+                </div>
+
+                <!-- Certification -->
+                <div class="space-y-6">
+                    <h3 class="text-lg font-semibold text-white">Certification</h3>
+                    <div class="bg-gray-800 p-4 rounded-lg border border-gray-700">
+                        <h4 class="text-base font-bold text-[#20ea27]">Java Trained Certification</h4>
+                        <p class="text-sm text-gray-400">Issuing Institution: V Cube Software Solutions Pvt Ltd</p>
+                        <p class="text-xs text-gray-500">Comprehensive training focused on advanced Java programming concepts.</p>
+                    </div>
+                    <h3 class="text-lg font-semibold text-white">Relevant Coursework</h3>
+                    <ul class="list-disc list-inside ml-4 text-gray-300 space-y-1 text-sm">
+                        <li>Data Structures and Algorithms</li>
+                        <li>Object-Oriented Programming (OOP)</li>
+                        <li>Database Management Systems (DBMS)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Footer / Contact -->
+    <footer id="contact" class="bg-gray-900 py-8 mt-12 border-t border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="section-title mx-auto">Contact Me</h2>
+            <p class="text-lg text-gray-400 mb-6">Let's build something great together.</p>
+            <div class="flex flex-wrap justify-center space-x-6 space-y-4 sm:space-y-0 text-sm">
+                <p class="flex items-center text-gray-300">
+                    <span class="font-bold text-[#20ea27] mr-2">Email:</span> saigangulampc@gmail.com
+                </p>
+                <p class="flex items-center text-gray-300">
+                    <span class="font-bold text-[#20ea27] mr-2">Mobile:</span> 9390014557
+                </p>
+                <!-- Links (You will need to fill in your real links here) -->
+                <a href="[Your GitHub Profile URL Here]" target="_blank" class="text-gray-300 hover:text-[#20ea27] transition duration-150 flex items-center">
+                    <span class="mr-1">GitHub</span>
+                    <!-- GitHub icon placeholder -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.25 0 6.8-.9 6.8-4.8 0-1.1-.35-2-1-2.7.25-.6.25-2.2-.05-2.7 0 0-1.1-.35-3.5 1.5-2.3-1-5.6-1-8 0-2.3-1.8-3.5-1.5-3.5-1.5-.3.5-.3 2.1-.05 2.7-.65.7-1 1.6-1 2.7 0 3.9 3.5 4.8 6.8 4.8-.8.35-1.5 1-1.7 2.1v4"/></svg>
+                </a>
+                <a href="https://www.linkedin.com/in/sai-gopal-gangula-b0543b253" target="_blank" class="text-gray-300 hover:text-[#20ea27] transition duration-150 flex items-center">
+                    <span class="mr-1">LinkedIn</span>
+                    <!-- LinkedIn icon placeholder -->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+            </div>
+            <p class="mt-8 text-xs text-gray-600">
+                &copy; 2024 Phani Bhaskar Sai Gopal Gangula. All rights reserved.
+            </p>
+        </div>
+    </footer>
+    <script>
+        // Populate Lucide icons using the getIcon function defined in the <head>
+        document.querySelectorAll('[data-icon]').forEach(el => {
+            const iconName = el.getAttribute('data-icon');
+            el.innerHTML = getIcon(iconName, 32, 'text-inherit');
+        });
+    </script>
+</body>
+</html>
